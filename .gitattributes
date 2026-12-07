@@ -1,0 +1,8 @@
+# Kali에서 실행할 스크립트 — 항상 LF (D-37 패턴)
+*.sh   text eol=lf
+*.py   text eol=lf
+*.sql  text eol=lf
+*.ps1  text eol=lf
+*.bat  text eol=lf
+*.java text eol=lf
+*.env  text eol=lf

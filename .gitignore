@@ -1,0 +1,16 @@
+# 모사 산출물 (S-07: Git 커밋 금지)
+build/
+decoy/
+received/
+*.class
+
+# Windows 도구 바이너리
+tools/
+*.exe
+
+# 크랙 결과
+/tmp/
+cracked-*.txt
+
+# 실제 환경변수 (비밀번호 포함)
+targets.env
