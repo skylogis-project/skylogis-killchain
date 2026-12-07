@@ -36,7 +36,7 @@ foreach ($Entry in $Entries) {
 }
 
 # 랜섬노트 삭제
-Get-ChildItem -Path "C:\Users\Public\Documents\결산", "\\SKY-DC01\Finance" `
+Get-ChildItem -Path "C:\Users\Public\Documents\결산", "\\SKY-FS01\Finance" `
   -Filter "README_SKYLOCK.txt" -ErrorAction SilentlyContinue | ForEach-Object {
     Remove-Item $_.FullName -Force
     Write-Host "  [DEL] $($_.FullName)"
