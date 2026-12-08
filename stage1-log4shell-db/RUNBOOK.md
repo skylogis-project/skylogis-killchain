@@ -2,6 +2,12 @@
 
 > 실행 위치별로 정리. 스크립트는 준비용만, 공격 행위는 직접 셸에서 수행.
 
+## 공격 배경
+
+하늘로지스는 하늘그룹 자회사로, 배송 포털은 거래처 IP만 허용하는 비공개 서비스다.
+공격자는 거래처 네트워크를 먼저 장악(또는 거래처 VPN 계정 탈취)하여 허용된 IP로 포털에 접근한다.
+동기: 모기업(하늘그룹)에 직접 침투하기 어려우므로, 보안 수준이 상대적으로 낮은 물류 자회사를 경유하여 고객 PII·결산 자료를 확보하고 랜섬+유출 협박을 노린다.
+
 ## 사전 준비 (Kali)
 
 ```bash
@@ -19,27 +25,28 @@ bash stage1-log4shell-db/01-ssh-tunnel-and-servers.sh
 
 ## STEP 1 — 정찰 (Kali 터미널)
 
-> 공격자가 왜 이 사이트를 타겟으로 잡았는지, 어떻게 취약점을 추정했는지.
+> 외부 자산 식별 → 기본 404 응답으로 Spring Boot 식별 → API 입력 지점에 Log4j 탐침.
 
 ```bash
 # A1-00a: 포털 응답 헤더 확인
 curl -skI https://skylogis.co
 ```
 
-**확인할 것:** `Server`, `X-Powered-By` 헤더에서 Java/Spring 힌트.
+**확인할 것:** `Server: nginx` — 앞단 리버스 프록시 확인.
 
 ```bash
-# A1-00b: API 엔드포인트 탐색
+# A1-00b: 없는 경로 요청 → Spring Boot 기본 404 응답 확인
+curl -sk https://skylogis.co/nonexistent
+```
+
+**확인할 것:** Spring Boot Whitelabel Error Page 또는 기본 404 JSON 응답(`timestamp`, `status`, `error`, `path`) → Java/Spring Boot 특정.
+
+```bash
+# A1-00c: API 엔드포인트 탐색
 curl -sk https://skylogis.co/api/shipments?trackingNo=SL-202612-000001 | head -20
 ```
 
-**확인할 것:** JSON 응답 구조, Spring Boot 에러 형식 등.
-
-```bash
-# A1-00c: 기술 스택 추정 → Log4j 가능성 판단
-# Spring Boot + Java → Log4j 사용 가능성 높음
-# X-Api-Version 같은 커스텀 헤더 존재 → 로깅 대상 추정
-```
+**확인할 것:** JSON 응답 구조로 REST API 확인. 입력 파라미터(`trackingNo`)와 헤더(`User-Agent`, `X-Api-Version`)가 로깅 대상일 가능성 추정 → JNDI 테스트 지점 선정.
 
 ---
 
