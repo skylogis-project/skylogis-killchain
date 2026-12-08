@@ -2,6 +2,8 @@
 
 > **담당:** R-ATK · **코드:** `attack/` · **근거:** `killchain-overview.md`, `safety-checklist.md` · **상태:** 준비 완료, 미실행 (기준일 2026-12-07)
 > 이 디렉터리는 Kali에서 사용할 공격 도구·스크립트·체크리스트를 단계별로 정리한 것이다.
+> 각 단계 폴더의 **`RUNBOOK.md`**가 실행 가이드다 — 어디서, 뭘 치고, 뭘 확인할지 순서대로 정리되어 있다.
+> 스크립트는 준비용(C2 세팅, ZIP 빌드 등)만 남기고, 공격 행위는 셸에서 직접 수행한다.
 > 비밀번호는 `../00-ssot/accounts-registry.md`를 참조한다 — 스크립트에 직접 쓰지 않는다.
 > `.zip`, `.SKYLOCK` 등 모사 산출물은 Git에 커밋하지 않는다 (`.gitignore`).
 
@@ -235,28 +237,34 @@ attack/
 │   └── targets.env.example             ← 환경변수 템플릿
 ├── tools/                              ← SharpHound·Mimikatz (Git 미포함)
 ├── stage1-log4shell-db/
+│   ├── RUNBOOK.md                      ← 실행 가이드 (정찰 → JNDI → DB)
 │   ├── ReverseShell.java               ← JNDI 리버스셸 클래스
-│   ├── 01-ssh-tunnel-and-servers.sh    ← 터널 + 서버 (tmux)
-│   ├── 02-send-jndi-payload.sh         ← 페이로드 전송
+│   ├── 01-ssh-tunnel-and-servers.sh    ← [준비] 터널 + 서버 (tmux)
+│   ├── 02-send-jndi-payload.sh         ← (참고용, RUNBOOK으로 대체)
 │   └── 03-db-enum-webapp-user.sql      ← DB 열거 쿼리
 ├── stage2-phishing-winrar/
+│   ├── RUNBOOK.md                      ← 실행 가이드 (반입 → 메일 → 셸)
 │   ├── payload.bat                     ← 모사 페이로드 (표식 + 셸)
-│   ├── 01-build-cve-2023-38831.py      ← CVE ZIP 빌더
-│   ├── 02-c2-listener.sh              ← C2 리스너
-│   └── 03-swaks-send-phishing.sh       ← 메일 발송 안내
+│   ├── 01-build-cve-2023-38831.py      ← [준비] CVE ZIP 빌더
+│   ├── 02-c2-listener.sh              ← [준비] C2 리스너
+│   └── 03-swaks-send-phishing.sh       ← (참고용, RUNBOOK으로 대체)
 ├── stage3-ad-lateral/
-│   ├── sharphound-collect.ps1          ← AD 수집 (PC에서)
-│   ├── 01-kerberoast-impacket.sh       ← Kerberoasting
-│   └── 02-crack-tgs.sh               ← hashcat 크랙
+│   ├── RUNBOOK.md                      ← 실행 가이드 (AD정찰 → 크랙 → PtH)
+│   ├── sharphound-collect.ps1          ← (참고용, RUNBOOK으로 대체)
+│   ├── 01-kerberoast-impacket.sh       ← (참고용, RUNBOOK으로 대체)
+│   └── 02-crack-tgs.sh               ← [준비] hashcat 크랙
 ├── stage4-wateringhole-supply/
-│   ├── 01-build-watering-zip.sh        ← 표식 ZIP 빌드
-│   └── 02-replace-portal-download.sh   ← 파일 교체 명령
+│   ├── RUNBOOK.md                      ← 실행 가이드 (파일교체 → 오염)
+│   ├── 01-build-watering-zip.sh        ← [준비] 표식 ZIP 빌드
+│   └── 02-replace-portal-download.sh   ← (참고용, RUNBOOK으로 대체)
 └── stage5-exfil-skylock/
-    ├── 01-exfil-receiver.py            ← HTTP 유출 수신
-    ├── 02-exfil-commands.sh            ← 덤프 + 전송 명령
-    ├── 03-skylock-ransom-sim.ps1       ← .SKYLOCK 모사
-    ├── 04-antiforensics-sim.ps1        ← 로그삭제 + 타임스톰핑
-    └── 05-restore-extensions.ps1       ← 확장자 원복
+    ├── RUNBOOK.md                      ← 실행 가이드 (유출 → 랜섬 → 안티포렌식)
+    ├── 01-exfil-receiver.py            ← [준비] HTTP 유출 수신
+    ├── 02-exfil-commands.sh            ← (참고용, RUNBOOK으로 대체)
+    ├── 03-skylock-ransom-sim.ps1       ← [실행] .SKYLOCK 모사
+    ├── 04-antiforensics-sim.ps1        ← [실행] 로그삭제 + 타임스톰핑
+    ├── 05-restore-extensions.ps1       ← [원복] 확장자 복원
+    └── dummy-data/결산/                ← 더미 결산 파일 34개
 ```
 
 ## 4. 안전 수칙 요약 (반드시 준수)
