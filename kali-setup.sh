@@ -41,16 +41,16 @@ python3 -m venv "$VENV_DIR"
 "$VENV_DIR/bin/pip" install --quiet impacket
 echo "  Impacket: $VENV_DIR/bin/impacket-GetUserSPNs"
 
-# ── 3. marshalsec (JNDI 참조 서버) ───────────────
+# ── 3. rogue-jndi (LDAP + HTTP 통합 JNDI 서버) ──
 echo ""
-echo "[3/5] marshalsec 빌드..."
-MARSHALSEC_DIR="/opt/marshalsec"
-if [ ! -f "$MARSHALSEC_DIR/target/marshalsec-0.0.3-SNAPSHOT-all.jar" ]; then
-  rm -rf "$MARSHALSEC_DIR"
-  git clone --depth 1 https://github.com/mbechler/marshalsec.git "$MARSHALSEC_DIR"
-  cd "$MARSHALSEC_DIR"
+echo "[3/5] rogue-jndi 빌드..."
+ROGUEJNDI_DIR="/opt/rogue-jndi"
+if [ ! -f "$ROGUEJNDI_DIR/target/RogueJndi-1.1.jar" ]; then
+  rm -rf "$ROGUEJNDI_DIR"
+  git clone --depth 1 https://github.com/veracode-research/rogue-jndi.git "$ROGUEJNDI_DIR"
+  cd "$ROGUEJNDI_DIR"
   mvn clean package -q -DskipTests
-  echo "  빌드 완료: $MARSHALSEC_DIR/target/marshalsec-0.0.3-SNAPSHOT-all.jar"
+  echo "  빌드 완료: $ROGUEJNDI_DIR/target/RogueJndi-1.1.jar"
 else
   echo "  이미 빌드됨, 스킵."
 fi
