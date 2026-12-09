@@ -32,6 +32,7 @@ Stage 1 rogue-jndi를 Ctrl+C로 끄고 (tmux:jndi), 같은 창에서:
 
 ```
 cp /usr/bin/swaks ~/skylogis-killchain/stage2-phishing-winrar/build/
+cp ~/skylogis-killchain/stage2-phishing-winrar/build/2026*.zip ~/skylogis-killchain/stage2-phishing-winrar/build/settlement.zip
 cd ~/skylogis-killchain/stage2-phishing-winrar/build && python3 -m http.server 8888
 ```
 
@@ -70,7 +71,7 @@ ls -la /tmp/swaks "/tmp/12월 결산 제출 문서.zip"
 
 ## 5. 리스너 전환 (Kali)
 
-Stage 1 ncat을 Ctrl+C로 끄고 (tmux:listener), 같은 창에서:
+Stage 1 nc를 Ctrl+C로 끄고 (tmux:listener), 같은 창에서:
 
 ```
 nc -lvnp 4444
@@ -81,8 +82,8 @@ nc -lvnp 4444
 ## 6. 사용자 행위 (SKY-PC01 — 강현우 역할)
 
 1. Thunderbird 열기 → `kang.hw@skylogis.co` 메일 확인
-2. 첨부 `2026년 12월 결산 제출 패키지.zip` 저장
-3. WinRAR로 열기 → `결산 요청서.pdf` 더블클릭
+2. 첨부 `12월 결산 제출 문서.zip` 저장
+3. WinRAR로 열기 → `결산 요청서.pdf` 더블클릭 (압축 풀지 않고 WinRAR 안에서)
 4. 더블클릭 시각 기록 (UTC)
 
 ---
