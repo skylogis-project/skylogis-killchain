@@ -221,5 +221,20 @@ sudo iptables -t nat -A POSTROUTING -s 10.20.0.0/16 -d 10.30.10.0/24 -j MASQUERA
 ### C2 EC2 Security Group
 
 - TCP `4444` from `0.0.0.0/0` 인바운드 허용
+- All traffic from `10.30.10.0/24` 인바운드 허용 (SharpHound 등 HTTP 서빙용)
+
+### VPC 라우트 테이블 (skylogis-rt-public)
+
+- `10.20.0.0/16` → `eni-0f266017bb27c709c` (skylogis-gw-eni) — C2 EC2 → 내부망 경로
+
+### pfSense OPT_WG 룰
+
+- Pass TCP, Source any, Dest WORK subnets, Port 3389 — Cloud → WORK RDP 허용
+
+### SKY-PC01 (VM 콘솔에서)
+
+- 원격 데스크톱 활성화 (설정 → 시스템 → 원격 데스크톱)
+- NLA 비활성화: `reg add "HKLM\...\WinStations\RDP-Tcp" /v UserAuthentication /t REG_DWORD /d 0 /f`
+- 방화벽 RDP 허용: `netsh advfirewall firewall add rule name="Allow RDP" dir=in action=allow protocol=TCP localport=3389`
 
 > iptables 룰은 EC2 재부팅 시 초기화됨. 영구 적용: `sudo iptables-save | sudo tee /etc/iptables/rules.v4`
