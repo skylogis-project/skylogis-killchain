@@ -24,7 +24,7 @@ dir C:\Users\Public\Documents\결산\
 net view \\SKY-DC01
 ```
 
-> `Finance` 공유 발견 (4단계에서 이미 오염됨).
+> `Finance` 공유 발견 (이 단계 암호화 대상).
 
 ### 1-3. 서버망 호스트 스캔 + 파일 서버 발견
 

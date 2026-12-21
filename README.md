@@ -37,9 +37,9 @@ nano common/targets.env
 | `skylogis-alb` | `skylogis.co` (443) | ALB → 웹 EC2 | 1 |
 | `skylogis-web-ec2` | `10.30.20.10` | 배송 포털 (Log4j 2.14.1) | 1, 2(메일), 4(파일교체) |
 | `skylogis-c2-ec2` | `10.30.10.20` + EIP | C2 릴레이 (SSH 리버스 터널) | 1 |
-| `SKY-DC01` | `10.20.30.10` | AD DS, hMailServer | 2(SMTP), 3(AD), 5(유출·로그삭제) |
-| `SKY-FS01` | `10.20.30.40` | Samba 파일 공유 (Finance, Downloads) | 4(결산 오염), 5(랜섬 모사) |
-| `SKY-DB01` | `10.20.30.20` | MariaDB `skylogis_db` | 1(DB조회), 5(덤프) |
+| `SKY-DC01` | `10.20.30.10` | AD DS, hMailServer | 2(SMTP), 3(AD) |
+| `SKY-FS01` | `10.20.30.40` | Samba 파일 공유 (Finance, Downloads) | 5(랜섬 모사) |
+| `SKY-DB01` | `10.20.30.20` | MariaDB `skylogis_db` | 1(DB조회) |
 | `SKY-PC01` | `10.20.20.10` | 업무 PC (WinRAR 6.22, Sysmon) | 2(피싱), 3(AD공격), 5(랜섬·안티포렌식) |
 | `SKY-FW01` | `10.20.x.1` | pfSense + Suricata | 경계 로그 |
 | Kali | 공인 IP (실습 시) | 공격자 | 전 단계 |
@@ -233,7 +233,7 @@ attack/
 │   ├── sharphound-collect.ps1          ← (참고용, RUNBOOK으로 대체)
 │   └── 02-crack-tgs.sh               ← [준비] hashcat 크랙
 ├── stage4-wateringhole-supply/
-│   ├── RUNBOOK.md                      ← 실행 가이드 (파일교체 → 오염)
+│   ├── RUNBOOK.md                      ← 실행 가이드 (포털 파일 교체)
 │   ├── 01-build-watering-zip.sh        ← [준비] 표식 ZIP 빌드
 │   └── 02-replace-portal-download.sh   ← (참고용, RUNBOOK으로 대체)
 └── stage5-exfil-skylock/
