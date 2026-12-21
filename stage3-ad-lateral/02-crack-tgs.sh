@@ -16,7 +16,7 @@ echo "=============================================="
 
 if [ ! -f "$TGS_FILE" ]; then
   echo "[!] TGS 해시 파일 없음: $TGS_FILE"
-  echo "    01-kerberoast-impacket.sh 또는 Rubeus로 먼저 추출하세요."
+  echo "    Invoke-Kerberoast로 먼저 TGS 해시를 추출하세요 (COMMANDS.md 참고)."
   exit 1
 fi
 

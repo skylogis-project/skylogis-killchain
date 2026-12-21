@@ -38,25 +38,3 @@ stat "$DOWNLOADS/$TARGET"
 # ──────────────────────────────────────────────
 
 COMMANDS
-
-echo ""
-echo "── 결산 파일 오염 (A4-05) ──"
-cat <<'COMMANDS'
-# ──────────────────────────────────────────────
-# SKY-FS01 DA 세션에서 실행 (3단계 PtH 결과, D-54)
-# ──────────────────────────────────────────────
-
-$FINANCE = "\\SKY-FS01\Finance"
-$TARGET  = "모기업_결산_202612.xlsx"
-
-# 원본 해시 기록
-Get-FileHash "$FINANCE\$TARGET" -Algorithm SHA256
-
-# 오염본으로 교체 (실제 매크로 금지 — "오염 표식" 시트 추가한 사본)
-Copy-Item "$FINANCE\$TARGET" "$FINANCE\${TARGET}.bak"
-Copy-Item "C:\Users\Public\tampered_closing.xlsx" "$FINANCE\$TARGET"
-
-# 교체 후 해시
-Get-FileHash "$FINANCE\$TARGET" -Algorithm SHA256
-
-COMMANDS
