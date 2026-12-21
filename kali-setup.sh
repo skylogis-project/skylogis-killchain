@@ -14,7 +14,7 @@ echo "=============================================="
 
 # ── 1. 시스템 패키지 ──────────────────────────────
 echo ""
-echo "[1/5] 시스템 패키지 설치..."
+echo "[1/4] 시스템 패키지 설치..."
 apt-get update -qq
 apt-get install -y -qq \
   curl \
@@ -33,17 +33,9 @@ apt-get install -y -qq \
   > /dev/null 2>&1
 echo "  완료."
 
-# ── 2. Python 가상환경 (Impacket 등) ─────────────
+# ── 2. rogue-jndi (LDAP + HTTP 통합 JNDI 서버) ──
 echo ""
-echo "[2/5] Python 가상환경 + Impacket 설치..."
-VENV_DIR="/opt/skylogis-attack-venv"
-python3 -m venv "$VENV_DIR"
-"$VENV_DIR/bin/pip" install --quiet impacket
-echo "  Impacket: $VENV_DIR/bin/impacket-GetUserSPNs"
-
-# ── 3. rogue-jndi (LDAP + HTTP 통합 JNDI 서버) ──
-echo ""
-echo "[3/5] rogue-jndi 빌드..."
+echo "[2/4] rogue-jndi 빌드..."
 ROGUEJNDI_DIR="/opt/rogue-jndi"
 if [ ! -f "$ROGUEJNDI_DIR/target/RogueJndi-1.1.jar" ]; then
   rm -rf "$ROGUEJNDI_DIR"
@@ -55,9 +47,9 @@ else
   echo "  이미 빌드됨, 스킵."
 fi
 
-# ── 4. SharpHound · Mimikatz 다운로드 안내 ───────
+# ── 3. SharpHound · Mimikatz 다운로드 안내 ───────
 echo ""
-echo "[4/5] Windows 도구 다운로드 안내..."
+echo "[3/4] Windows 도구 다운로드 안내..."
 TOOLS_DIR="$(cd "$(dirname "$0")" && pwd)/tools"
 mkdir -p "$TOOLS_DIR"
 cat <<'INFO'
@@ -71,16 +63,12 @@ cat <<'INFO'
     https://github.com/gentilkiwi/mimikatz/releases
     → tools/mimikatz.exe    (SKY-PC01로 전송)
 
-  ● Rubeus (선택 — Impacket 대안)
-    https://github.com/GhostPack/Rubeus
-    → tools/Rubeus.exe      (SKY-PC01에서 직접 실행)
-
   이 도구들은 Git에 커밋하지 않습니다 (.gitignore).
 INFO
 
-# ── 5. 디렉터리 권한 ─────────────────────────────
+# ── 4. 디렉터리 권한 ─────────────────────────────
 echo ""
-echo "[5/5] 스크립트 실행 권한..."
+echo "[4/4] 스크립트 실행 권한..."
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 find "$SCRIPT_DIR" -name '*.sh' -exec chmod +x {} \;
 find "$SCRIPT_DIR" -name '*.py' -exec chmod +x {} \;

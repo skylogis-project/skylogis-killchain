@@ -28,7 +28,6 @@ nano common/targets.env
 # 4. Windows 도구 다운로드 → tools/
 #   SharpHound.exe  (GitHub BloodHound releases)
 #   mimikatz.exe    (GitHub gentilkiwi releases)
-#   Rubeus.exe      (선택)
 ```
 
 ## 1. 대상 IP 요약
@@ -132,7 +131,6 @@ nano common/targets.env
 | 도구 | 용도 | 설치 |
 | --- | --- | --- |
 | BloodHound + neo4j | AD 그래프 분석 | `kali-setup.sh` |
-| Impacket `GetUserSPNs` | Kerberoasting (대안) | `kali-setup.sh` |
 | `hashcat` (13100) | TGS 오프라인 크랙 | `kali-setup.sh` |
 | `/usr/share/wordlists/rockyou.txt` | 사전 | Kali 기본 (gunzip 필요) |
 
@@ -142,22 +140,20 @@ nano common/targets.env
 | --- | --- | --- |
 | `SharpHound.exe` | AD 수집 (All) | SKY-PC01 |
 | `mimikatz.exe` | LSASS 덤프, PtH | SKY-PC01 |
-| `Rubeus.exe` (선택) | Kerberoasting (SKY-PC01에서 직접) | SKY-PC01 |
 
 **스크립트:**
 
 | 파일 | 용도 | 실행 위치 |
 | --- | --- | --- |
 | `sharphound-collect.ps1` | SharpHound 실행 + 후속 Mimikatz/PtH 안내 | SKY-PC01 |
-| `01-kerberoast-impacket.sh` | Impacket 또는 Rubeus 사용법 안내 | Kali / SKY-PC01 |
 | `02-crack-tgs.sh` | hashcat TGS 크랙 | Kali |
 
 **실행 순서:**
 1. SharpHound → ZIP을 Kali로 전송 → BloodHound 임포트 (A3-01~02)
-2. Kerberoasting: Rubeus(PC) 또는 Impacket(Kali) → TGS 해시 (A3-03)
+2. Kerberoasting: Invoke-Kerberoast (PC) → TGS 해시 (A3-03)
 3. `bash 02-crack-tgs.sh /tmp/tgs.txt` → `EMP-011`, `svc_backup` 크랙 (A3-04)
 4. `EMP-011`(GG_ITOps→로컬 Admin, D-35)로 `runas` → Mimikatz LSASS 덤프 (A3-05)
-5. PtH: `sekurlsa::pth` 또는 Impacket `wmiexec` → SKY-DC01 DA (A3-06)
+5. PtH: `sekurlsa::pth` → SKY-DC01 DA (A3-06)
 6. 장악 확인: `whoami /groups`, DC 공유 접근 (A3-07)
 
 > 크랙 결과는 레포에 커밋하지 않는다. 실습 종료 시 삭제.
@@ -168,9 +164,8 @@ nano common/targets.env
 
 | 항목 | 내용 |
 | --- | --- |
-| **ATT&CK** | T1189, T1080, T1565.001 |
-| **경로 4-①** | 웹 EC2 셸 → `downloads/` 파일 교체 → 거래처 다운로드 |
-| **경로 4-②** | DA(PC) → `\\SKY-FS01\Finance` 결산 파일 오염 (D-54) |
+| **ATT&CK** | T1189, T1080 |
+| **경로** | 웹 EC2 셸 → `downloads/` 파일 교체 → 거래처 다운로드 |
 
 **Kali 도구:** 2단계 CVE 빌더 재사용 (페이로드는 표식만, 리버스셸 없음)
 
@@ -179,49 +174,34 @@ nano common/targets.env
 | 파일 | 용도 | 실행 위치 |
 | --- | --- | --- |
 | `01-build-watering-zip.sh` | 표식 전용 모사 ZIP 빌드 | Kali |
-| `02-replace-portal-download.sh` | 파일 교체·결산 오염 명령 안내 | 웹 EC2 / DC |
+| `02-replace-portal-download.sh` | 포털 다운로드 파일 교체 명령 안내 | 웹 EC2 |
 
 **실행 순서:**
 1. `bash 01-build-watering-zip.sh` → 표식 ZIP 생성
 2. ZIP을 웹 EC2로 전송 → `downloads/` 덮어쓰기 (A4-02)
 3. (선택) `touch -r` mtime 조작 (A4-03)
 4. 거래처 역할 단말이 다운로드 2~3회 (A4-04)
-5. DA 세션에서 `\\SKY-FS01\Finance` 결산 파일 교체 (A4-05, D-54)
 
 ---
 
-### 2.5 — 5단계: 유출 · 랜섬웨어 모사 · 안티포렌식
+### 2.5 — 5단계: 랜섬웨어 모사
 
 | 항목 | 내용 |
 | --- | --- |
-| **ATT&CK** | T1005, T1560, T1048, T1041, T1486(모사), T1070.001, T1070.006 |
-| **경로** | DC → DB 덤프 → curl HTTP → Kali 수신 / PC·DC 로그삭제·타임스톰핑 |
-
-**Kali 도구:**
-
-| 도구 | 용도 | 설치 |
-| --- | --- | --- |
-| `python3` | HTTP 유출 수신 서버 | 기본 |
+| **ATT&CK** | T1486(모사) |
+| **경로** | PtH DA 세션 → 결산·Finance 파일 암호화(.SKYLOCK) + 랜섬노트 |
 
 **스크립트:**
 
 | 파일 | 용도 | 실행 위치 |
 | --- | --- | --- |
-| `01-exfil-receiver.py` | HTTP POST 업로드 수신 서버 | Kali |
-| `02-exfil-commands.sh` | DB 덤프 + curl 전송 명령 안내 | SKY-DC01 |
 | `03-skylock-ransom-sim.ps1` | .SKYLOCK 확장자 변경 + 랜섬노트 | SKY-PC01 / DC공유 |
-| `04-antiforensics-sim.ps1` | EVTX 내보내기 → `wevtutil cl` → 타임스톰핑 | SKY-PC01 / DC |
 | `05-restore-extensions.ps1` | .SKYLOCK 확장자 원복 | SKY-PC01 |
 
 **실행 순서:**
-1. Kali: `python3 01-exfil-receiver.py --port 8080`
-2. DC: `schtasks /query` → `backup_admin` 평문 확보 (A5-01)
-3. DC: `mysql` → `shipment_recipients` 덤프 (A5-02) → 압축 (A5-03)
-4. DC: `curl` POST → Kali 유출 (A5-04)
-5. PC: `.\03-skylock-ransom-sim.ps1` → .SKYLOCK + 랜섬노트 (A5-05)
-6. PC/DC: `.\04-antiforensics-sim.ps1` → EVTX 삭제 + 타임스톰핑 (A5-06~07)
+1. PC: `.\03-skylock-ransom-sim.ps1` → 결산·Finance 파일 .SKYLOCK + 랜섬노트 (A5-05)
 
-> 유출 수신 파일·크랙 결과는 실습 종료 후 즉시 삭제.
+> 크랙 결과는 실습 종료 후 즉시 삭제.
 > 랜섬웨어 모사는 확장자 변경만 — 실제 암호화 없음 (S-08).
 
 ---
@@ -251,18 +231,14 @@ attack/
 ├── stage3-ad-lateral/
 │   ├── RUNBOOK.md                      ← 실행 가이드 (AD정찰 → 크랙 → PtH)
 │   ├── sharphound-collect.ps1          ← (참고용, RUNBOOK으로 대체)
-│   ├── 01-kerberoast-impacket.sh       ← (참고용, RUNBOOK으로 대체)
 │   └── 02-crack-tgs.sh               ← [준비] hashcat 크랙
 ├── stage4-wateringhole-supply/
 │   ├── RUNBOOK.md                      ← 실행 가이드 (파일교체 → 오염)
 │   ├── 01-build-watering-zip.sh        ← [준비] 표식 ZIP 빌드
 │   └── 02-replace-portal-download.sh   ← (참고용, RUNBOOK으로 대체)
 └── stage5-exfil-skylock/
-    ├── RUNBOOK.md                      ← 실행 가이드 (유출 → 랜섬 → 안티포렌식)
-    ├── 01-exfil-receiver.py            ← [준비] HTTP 유출 수신
-    ├── 02-exfil-commands.sh            ← (참고용, RUNBOOK으로 대체)
+    ├── RUNBOOK.md                      ← 실행 가이드 (랜섬 모사)
     ├── 03-skylock-ransom-sim.ps1       ← [실행] .SKYLOCK 모사
-    ├── 04-antiforensics-sim.ps1        ← [실행] 로그삭제 + 타임스톰핑
     ├── 05-restore-extensions.ps1       ← [원복] 확장자 복원
     └── dummy-data/결산/                ← 더미 결산 파일 34개
 ```
